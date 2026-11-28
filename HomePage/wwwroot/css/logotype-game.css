@@ -12,6 +12,12 @@
 	font-weight: 700;
 }
 
+.page-wrapper .word-mix-other-current a.incorrect-result {
+	background: rgba(247, 247, 249, 0.45);
+	color: rgba(102, 105, 118, 0.55);
+	border: 1px solid rgba(231, 231, 236, 0.5);
+}
+
 .page-wrapper .word-mix-other-current a::before {
 	content: "✓";
 	color: #459966;
@@ -21,6 +27,11 @@
 
 .page-wrapper .word-mix-other-current a.fast-result::before {
 	content: "⚡";
+}
+
+.page-wrapper .word-mix-other-current a.incorrect-result::before {
+	content: "X";
+	color: #dc143c;
 }
 
 .logo-view {

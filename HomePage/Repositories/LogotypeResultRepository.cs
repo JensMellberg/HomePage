@@ -227,6 +227,11 @@ namespace HomePage.Repositories
             return true;
         }
 
-        public static IEnumerable<LogotypeResult> OrderResults(IEnumerable<LogotypeResult> results) => results.Where(x => x.IsCorrect).OrderBy(x => x.HintsUsed).ThenBy(x => x.Guesses).ThenBy(x => (x.FinishedAt - x.CreatedAt)?.TotalSeconds);
+        public static IEnumerable<LogotypeResult> OrderResults(IEnumerable<LogotypeResult> results, bool keepIncorrect) => results
+            .Where(x => x.IsCorrect || keepIncorrect)
+            .OrderBy(x => x.IsCorrect ? 0 : 1)
+            .ThenBy(x => x.HintsUsed)
+            .ThenBy(x => x.Guesses)
+            .ThenBy(x => (x.FinishedAt - x.CreatedAt)?.TotalSeconds);
     }
 }

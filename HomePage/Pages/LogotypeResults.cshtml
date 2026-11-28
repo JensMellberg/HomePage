@@ -20,7 +20,7 @@
     <div class="word-mix-top-bar">
         <div class="word-mix-other-current">
             @if (Model.TodaysResult != null) {
-                foreach (var entry in LogotypeResultRepository.OrderResults(Model.TodaysResult.Results))
+                foreach (var entry in LogotypeResultRepository.OrderResults(Model.TodaysResult.Results, false))
                 {
                     <a @Html.Raw(Model.PersonByUserName[entry.UserName].GetProfileHref) class="profile-name-photo-wrapper @(entry.WasFastResult ? "fast-result" : "")">
                         @Html.Raw(Model.PersonByUserName[entry.UserName].GetPhotoHtml)
@@ -46,9 +46,9 @@
                     
                 </div>
                 <div class="word-mix-other-current">
-                    @foreach (var entry in LogotypeResultRepository.OrderResults(dayResult.Results))
+                    @foreach (var entry in LogotypeResultRepository.OrderResults(dayResult.Results, true))
                     {
-                        <a @Html.Raw(Model.PersonByUserName[entry.UserName].GetProfileHref) class="profile-name-photo-wrapper @(entry.WasFastResult ? "fast-result" : "")">
+                        <a @Html.Raw(Model.PersonByUserName[entry.UserName].GetProfileHref) class="profile-name-photo-wrapper @(entry.WasFastResult ? "fast-result" : "") @(entry.IsCorrect ? "" : "incorrect-result")">
                             @Html.Raw(Model.PersonByUserName[entry.UserName].GetPhotoHtml)
                             <span>@Model.ResultText(entry)</span>
                         </a>

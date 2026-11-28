@@ -6,7 +6,9 @@ namespace HomePage.Chores
     public class ChoreRepository(AppDbContext dbContext)
     {
         private static readonly string[] ChoreIds = [FlowerChore.ChoreId, BedSheetChore.ChoreId, EyeChore.ChoreId,
-            FlossChore.ChoreId, FlossChoreJens.ChoreId, SinkChore.ChoreId, WorkoutChore.ChoreId, RecycleChore.ChoreId];
+            FlossChore.ChoreId, FlossChoreJens.ChoreId, SinkChore.ChoreId, WorkoutChore.ChoreId, RecycleChore.ChoreId,
+            VacuumChore.ChoreId    
+        ];
 
         public IEnumerable<BaseChore> GetAllChores() => ChoreIds.Select(GetChore)!;
 
@@ -45,6 +47,7 @@ namespace HomePage.Chores
                 SinkChore.ChoreId => new SinkChore(model),
                 BedSheetChore.ChoreId => new BedSheetChore(model),
                 RecycleChore.ChoreId => new RecycleChore(model),
+                VacuumChore.ChoreId => new VacuumChore(model),
                 _ => throw new Exception($"Uknown chore id {choreId}"),
             };
         }

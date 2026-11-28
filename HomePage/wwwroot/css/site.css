@@ -123,6 +123,10 @@
     background-image: url(../Plant.jpg);
 }
 
+.profile-photo.Vacuum {
+    background-image: url(../Vacuum.png);
+}
+
 .profile-photo.Sink {
     background-image: url(../Sink.png);
 }
